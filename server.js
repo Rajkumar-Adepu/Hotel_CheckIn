@@ -7,13 +7,10 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
-<<<<<<< HEAD
-=======
 app.get("/", (_req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
 let guests = [];
 
 const statuses = ["Pending Verification", "Verified", "Checked In", "Issue"];
@@ -46,9 +43,6 @@ app.get("/api/guests", (req, res) => {
   if (q) {
     const needle = String(q).toLowerCase();
     result = result.filter((guest) =>
-<<<<<<< HEAD
-      [guest.bookingId, guest.name, guest.email, guest.phone, guest.roomType, guest.roomNumber]
-=======
       [
         guest.bookingId,
         guest.name,
@@ -57,7 +51,6 @@ app.get("/api/guests", (req, res) => {
         guest.roomType,
         guest.roomNumber
       ]
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
         .join(" ")
         .toLowerCase()
         .includes(needle)
@@ -74,13 +67,6 @@ app.get("/api/guests/:id", (req, res) => {
 });
 
 app.post("/api/register", (req, res) => {
-<<<<<<< HEAD
-  const required = ["name", "email", "phone", "arrival", "departure", "roomType", "idType", "idLast4"];
-  const missing = required.filter((field) => !String(req.body[field] || "").trim());
-
-  if (missing.length) {
-    return res.status(400).json({ error: `Missing required fields: ${missing.join(", ")}` });
-=======
   const required = [
     "name",
     "email",
@@ -98,7 +84,6 @@ app.post("/api/register", (req, res) => {
     return res.status(400).json({
       error: `Missing required fields: ${missing.join(", ")}`
     });
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
   }
 
   const guest = {
@@ -127,15 +112,6 @@ app.post("/api/register", (req, res) => {
 
 app.post("/api/lookup", (req, res) => {
   const query = String(req.body.query || "").trim().toLowerCase();
-<<<<<<< HEAD
-  if (!query) return res.status(400).json({ error: "Enter booking ID, phone, or email" });
-
-  const guest = guests.find((item) =>
-    [item.bookingId, item.phone, item.email].some((value) => String(value).toLowerCase() === query)
-  );
-
-  if (!guest) return res.status(404).json({ error: "No booking found for this detail" });
-=======
 
   if (!query) {
     return res.status(400).json({ error: "Enter booking ID, phone, or email" });
@@ -151,22 +127,11 @@ app.post("/api/lookup", (req, res) => {
     return res.status(404).json({ error: "No booking found for this detail" });
   }
 
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
   res.json(publicGuest(guest));
 });
 
 app.patch("/api/guests/:id/status", (req, res) => {
   const guest = guests.find((item) => item.id === Number(req.params.id));
-<<<<<<< HEAD
-  if (!guest) return res.status(404).json({ error: "Guest not found" });
-
-  const { status, roomNumber, notes } = req.body;
-  if (!statuses.includes(status)) return res.status(400).json({ error: "Invalid status" });
-
-  guest.status = status;
-  if (roomNumber !== undefined) guest.roomNumber = roomNumber;
-  if (notes !== undefined) guest.notes = notes;
-=======
 
   if (!guest) {
     return res.status(404).json({ error: "Guest not found" });
@@ -183,7 +148,6 @@ app.patch("/api/guests/:id/status", (req, res) => {
   if (roomNumber !== undefined) guest.roomNumber = roomNumber;
   if (notes !== undefined) guest.notes = notes;
 
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
   addHistory(guest, `Status changed to ${status}.`);
 
   res.json(publicGuest(guest));
@@ -191,13 +155,6 @@ app.patch("/api/guests/:id/status", (req, res) => {
 
 app.post("/api/guests/:id/checkin", (req, res) => {
   const guest = guests.find((item) => item.id === Number(req.params.id));
-<<<<<<< HEAD
-  if (!guest) return res.status(404).json({ error: "Guest not found" });
-  if (!guest.roomNumber) return res.status(400).json({ error: "Assign a room before check-in" });
-
-  guest.status = "Checked In";
-  addHistory(guest, "Guest completed self check-in.");
-=======
 
   if (!guest) {
     return res.status(404).json({ error: "Guest not found" });
@@ -210,16 +167,10 @@ app.post("/api/guests/:id/checkin", (req, res) => {
   guest.status = "Checked In";
   addHistory(guest, "Guest completed self check-in.");
 
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
   res.json(publicGuest(guest));
 });
 
 app.get("/api/report.csv", (_req, res) => {
-<<<<<<< HEAD
-  const header = ["Booking ID", "Name", "Phone", "Room Type", "Room Number", "Arrival", "Departure", "Status"];
-  const rows = guests.map((guest) =>
-    [guest.bookingId, guest.name, guest.phone, guest.roomType, guest.roomNumber, guest.arrival, guest.departure, guest.status]
-=======
   const header = [
     "Booking ID",
     "Name",
@@ -242,7 +193,6 @@ app.get("/api/report.csv", (_req, res) => {
       guest.departure,
       guest.status
     ]
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
       .map((value) => `"${String(value || "").replace(/"/g, '""')}"`)
       .join(",")
   );
@@ -253,9 +203,5 @@ app.get("/api/report.csv", (_req, res) => {
 });
 
 app.listen(PORT, () => {
-<<<<<<< HEAD
-  console.log(`Hotel Self Check-in Kiosk running at http://localhost:${PORT}`);
-=======
   console.log(`Hotel Self Check-in Kiosk running on port ${PORT}`);
->>>>>>> 038e3fd24f1b6b396c94de6c9df45fa5f6327bab
 });
